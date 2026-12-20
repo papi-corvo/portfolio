@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=0.2.1">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -118,13 +118,13 @@
         <p class="label">ENTRY / Web App</p><h3>Sari-Sari Store</h3>
         <p class="meta">Technology Stack</p><p class="mono">C#, ASP.NET Core, SQLite, Tailwind CSS, JavaScript</p>
         <p class="meta">Description</p><p>A local-first point-of-sale and utang tracker for our family sari-sari store. It runs on one computer and works without the internet.</p>
-        <div class="row"><a class="btn btn-primary" href="https://github.com/papi-corvo/sari-sari-store" target="_blank" rel="noopener noreferrer" data-tag="ACCESS">View source</a></div>
+        <div class="row"><a class="btn btn-primary" href="images/projects/sari-sari-store/dashboard.jpg" data-gallery="sari" data-tag="OPEN">View project</a><a class="btn" href="https://github.com/papi-corvo/sari-sari-store" target="_blank" rel="noopener noreferrer" data-tag="ACCESS">View source</a></div>
       </article>
       <article class="glass card project reveal" data-tag="ACCESS">
-        <p class="label">ENTRY / Website</p><h3>Coffee Spot</h3>
-        <p class="meta">Technology Stack</p><p class="mono">HTML, CSS, JavaScript, MySQL</p>
-        <p class="meta">Description</p><p>A coffee spot in Gulang Gulang, Lucena City, Quezon.</p>
-        <div class="row"><a class="btn btn-primary" href="#" data-tag="OPEN">View project</a><a class="btn" href="#" data-tag="ACCESS">View source</a></div>
+        <p class="label">ENTRY / Web App</p><h3>Coffee Spot</h3>
+        <p class="meta">Technology Stack</p><p class="mono">Node.js, Express, SQLite, JavaScript, HTML, CSS</p>
+        <p class="meta">Description</p><p>An online ordering and store management app for a coffee shop in Gulang-Gulang, Lucena City. Customers browse the menu, order, pay via QR Ph and track their order, while staff and admins manage the menu, orders and reports.</p>
+        <div class="row"><a class="btn btn-primary" href="#" data-tag="OPEN">View project</a><a class="btn" href="https://github.com/papi-corvo/coffee-spot-website" target="_blank" rel="noopener noreferrer" data-tag="ACCESS">View source</a></div>
       </article>
     </div>
   </section>
@@ -189,6 +189,32 @@
   <div class="notice-foot"><span class="mono">BUILD v0.2.1</span><button class="notice-x" id="noticeClose" aria-label="Dismiss notice" data-tag="CLOSE">GOT IT</button></div>
 </aside>
 
-<script src="script.js"></script>
+<!-- PROJECT GALLERY -->
+<aside class="gallery" id="gallery" role="dialog" aria-modal="true" aria-label="Sari-Sari Store screenshots" aria-hidden="true">
+  <div class="gallery-card glass">
+    <div class="gallery-head">
+      <span class="pill"><b class="led"></b>PROJECT ARCHIVE</span>
+      <span class="gallery-count" id="galleryCount">01 / 05</span>
+      <button class="gallery-close" id="galleryClose" aria-label="Close gallery" data-tag="CLOSE">&times;</button>
+    </div>
+    <figure class="gallery-frame">
+      <img id="galleryImg" src="images/projects/sari-sari-store/dashboard.jpg" alt="" width="1262" height="800">
+    </figure>
+    <div class="gallery-info">
+      <div>
+        <p class="label" id="galleryKicker">OVERVIEW</p>
+        <h3 id="galleryTitle">Dashboard</h3>
+        <p id="galleryDesc">Quick actions, daily sales, profit, utang totals and low-stock alerts in one view.</p>
+      </div>
+      <div class="gallery-nav">
+        <button class="icon-btn" id="galleryPrev" aria-label="Previous screenshot" data-tag="PREV">&#8592;</button>
+        <button class="icon-btn" id="galleryNext" aria-label="Next screenshot" data-tag="NEXT">&#8594;</button>
+      </div>
+    </div>
+    <div class="gallery-thumbs" id="galleryThumbs" role="group" aria-label="Choose a screenshot"></div>
+  </div>
+</aside>
+
+<script src="script.js?v=0.2.1"></script>
 </body>
 </html>

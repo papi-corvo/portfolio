@@ -6,6 +6,13 @@ const SKILLS = [
 const BOOT_STEPS = ['Loading Interface...', 'Scanning Projects...', 'Building Skill Database...', 'Loading User Profile...', 'Preparing Dashboard...'];
 const TYPED_WORDS = ['video games', 'websites', 'applications'];
 const LAST_UPDATE = '2026-12-20';   // YYYY-MM-DD, change this every release
+const SARI_GALLERY = [
+  { src: 'images/projects/sari-sari-store/dashboard.jpg', kicker: 'OVERVIEW', title: 'Dashboard', desc: 'Quick actions, daily sales, profit, utang totals and low-stock alerts in one view.' },
+  { src: 'images/projects/sari-sari-store/new-sale.jpg', kicker: 'POINT OF SALE', title: 'New Sale', desc: 'Tap products to build a cart, then pay with cash, utang or kupit. Change and cash pills update as you type.' },
+  { src: 'images/projects/sari-sari-store/products.jpg', kicker: 'CATALOG', title: 'Products', desc: 'Search and filter the store catalog, with cost, price and stock at a glance.' },
+  { src: 'images/projects/sari-sari-store/inventory.jpg', kicker: 'STOCK CONTROL', title: 'Inventory', desc: 'Record deliveries, correct physical counts and review the stock movement ledger.' },
+  { src: 'images/projects/sari-sari-store/reports.jpg', kicker: 'REPORTS', title: 'Reports', desc: 'Sales, profit and top products by date range, kept in a local SQLite database.' }
+];
 const JOURNEY = [
   { year: '2022', cat: 'MILESTONE',   title: 'First Programming Experience', sub: 'First error', desc: 'I only knew basic HTML, CSS, and basic JavaScript at that time.', tags: ['HTML', 'CSS', 'JAVASCRIPT'], imgs: ['images/placeholder_2021.jpg'] },
   { year: '[YEAR_2]', cat: 'COMPETITION', title: '[EVENT_2_TITLE]', sub: '[EVENT_2_SUBTITLE]', desc: '[EVENT_2_DESCRIPTION]', tags: ['[TAG_1]', '[TAG_2]'], imgs: [''] },
@@ -288,5 +295,55 @@ const Copy = {
   }
 };
 
+/* ===== PROJECT GALLERY ===== */
+const Gallery = {
+  i: 0, lastFocus: null,
+  init() {
+    const modal = $('#gallery'); if (!modal) return;
+    this.modal = modal; this.img = $('#galleryImg'); this.thumbs = $('#galleryThumbs');
+    this.thumbs.innerHTML = SARI_GALLERY.map((g, n) =>
+      `<button class="gallery-thumb${n ? '' : ' on'}" data-n="${n}" aria-label="Show ${g.title} screenshot" data-tag="OPEN"><img src="${g.src}" alt="" loading="lazy"></button>`).join('');
+    this.thumbs.addEventListener('click', e => {
+      const b = e.target.closest('.gallery-thumb'); if (b) this.show(Number(b.dataset.n));
+    });
+    $$('[data-gallery="sari"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); this.open(); }));
+    $('#galleryClose').addEventListener('click', () => this.close());
+    $('#galleryPrev').addEventListener('click', () => this.show(this.i - 1));
+    $('#galleryNext').addEventListener('click', () => this.show(this.i + 1));
+    modal.addEventListener('click', e => { if (e.target === modal) this.close(); });
+    addEventListener('keydown', e => {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') this.close();
+      else if (e.key === 'ArrowLeft') this.show(this.i - 1);
+      else if (e.key === 'ArrowRight') this.show(this.i + 1);
+    });
+  },
+  open() {
+    this.lastFocus = document.activeElement;
+    this.show(this.i);
+    this.modal.classList.add('open');
+    this.modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('gallery-open');
+    $('#galleryClose').focus();
+  },
+  close() {
+    this.modal.classList.remove('open');
+    this.modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('gallery-open');
+    if (this.lastFocus) this.lastFocus.focus();
+  },
+  show(n) {
+    const len = SARI_GALLERY.length;
+    this.i = (n + len) % len;
+    const g = SARI_GALLERY[this.i];
+    this.img.src = g.src; this.img.alt = `Sari-Sari Store ${g.title} screenshot`;
+    $('#galleryKicker').textContent = g.kicker;
+    $('#galleryTitle').textContent = g.title;
+    $('#galleryDesc').textContent = g.desc;
+    $('#galleryCount').textContent = String(this.i + 1).padStart(2, '0') + ' / ' + String(len).padStart(2, '0');
+    $$('.gallery-thumb', this.thumbs).forEach((t, i) => t.classList.toggle('on', i === this.i));
+  }
+};
+
 /* ===== START ===== */
-Skills.init(); Timeline.init(); System.init(); Scanner.init(); Cursor.init(); Particles.init(); Typer.init(); Notice.init(); Menu.init(); Copy.init(); Boot.run();
+Skills.init(); Timeline.init(); System.init(); Scanner.init(); Cursor.init(); Particles.init(); Typer.init(); Notice.init(); Menu.init(); Copy.init(); Gallery.init(); Boot.run();
