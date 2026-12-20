@@ -5,7 +5,7 @@ const SKILLS = [
 ];
 const BOOT_STEPS = ['Loading Interface...', 'Scanning Projects...', 'Building Skill Database...', 'Loading User Profile...', 'Preparing Dashboard...'];
 const TYPED_WORDS = ['video games', 'websites', 'applications'];
-const LAST_UPDATE = '2026-10-05';   // YYYY-MM-DD, change this every release
+const LAST_UPDATE = '2026-12-20';   // YYYY-MM-DD, change this every release
 const JOURNEY = [
   { year: '2022', cat: 'MILESTONE',   title: 'First Programming Experience', sub: 'First error', desc: 'I only knew basic HTML, CSS, and basic JavaScript at that time.', tags: ['HTML', 'CSS', 'JAVASCRIPT'], imgs: ['images/placeholder_2021.jpg'] },
   { year: '[YEAR_2]', cat: 'COMPETITION', title: '[EVENT_2_TITLE]', sub: '[EVENT_2_SUBTITLE]', desc: '[EVENT_2_DESCRIPTION]', tags: ['[TAG_1]', '[TAG_2]'], imgs: [''] },

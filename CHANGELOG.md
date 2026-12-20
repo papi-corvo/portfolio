@@ -2,6 +2,12 @@
 
 All notable changes to this portfolio are listed here, newest version first.
 
+## v0.2.1 — Cleanup
+
+### Removed
+- LinkedIn link from the top bar and the contact terminal
+- Unused PNG favicon link (the SVG logo is now the only tab icon)
+
 ## v0.2.0 — Navigation and contact update
 
 ### Added

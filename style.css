@@ -171,7 +171,6 @@ body.ready .line>span{transform:none;filter:none}
 .icons .sys-chip{margin-right:.6rem}
 .icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.55);backdrop-filter:blur(8px);transition:.35s var(--ease)}
 .icon-btn svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.icon-btn.red svg{stroke:var(--red)}
 .icon-btn:hover{border-color:#fff;box-shadow:0 0 18px rgba(190,215,255,.3);transform:translateY(-2px)}
 .boot{place-items:center start;padding:0 clamp(1.8rem,6vw,5rem)}
 .boot-readout{position:absolute;top:22vh;right:clamp(1.8rem,6vw,5rem);text-align:right}
