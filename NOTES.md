@@ -36,9 +36,8 @@ The database in `data/coffeespot.db` holds test data. The order tracking screen 
 ### Gallery code
 
 - `script.js` — `COFFEE_GALLERY` list and `GALLERIES` map. `Gallery` now takes a project key (`sari` or `coffee`) and sets the dialog label and image `alt` text from the project name. `Zoom` adds the full-screen zoom view.
-- `index.html` — Coffee Spot `View project` button opens the gallery with `data-gallery="coffee"`. The gallery frame opens the zoom view on tap. CSS and JS links use `?v=0.2.2` to beat the browser cache.
+- `index.html` — Coffee Spot `View project` button opens the gallery with `data-gallery="coffee"`. The gallery frame opens the zoom view on tap. CSS and JS links use a version query (`?v=0.2.3` now) to beat the browser cache.
 - `style.css` — shared gallery styles plus the zoom view styles (`/* ===== SCREENSHOT ZOOM ===== */`).
-- Version labels and `CHANGELOG.md` were not changed.
 
 ### Mobile zoom
 

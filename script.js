@@ -116,8 +116,6 @@ const Activity = {
         btn.setAttribute('aria-label', this.auto ? 'Pause effects when idle: on' : 'Pause effects when idle: off');
         btn.title = this.auto ? 'Pause effects when idle: on' : 'Pause effects when idle: off';
         btn.dataset.tag = this.auto ? 'PAUSE: ON' : 'PAUSE: OFF';
-        const txt = btn.querySelector('.fx-text b');
-        if (txt) txt.textContent = this.auto ? 'ON' : 'OFF';
       };
       btn.addEventListener('click', () => { this.setAuto(!this.auto); sync(); });
       sync();

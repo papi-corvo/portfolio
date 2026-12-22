@@ -2,6 +2,14 @@
 
 All notable changes to this portfolio are listed here, newest version first.
 
+## v0.2.3 — Top bar and card alignment
+
+### Changed
+- Top bar nav is centered on the page at every width; the idle pause is a round icon button with a tooltip, and the `STATUS: ONLINE` chip hides below 1200 px
+- Hero status cards float together, so they stay on one line
+- Project card buttons line up at the bottom of each card
+- GitHub contributions heatmap is centered in its card; the contact heading and terminal are centered too
+
 ## v0.2.2 — Technical stack, Coffee Spot gallery and speed
 
 ### Added
@@ -22,7 +30,7 @@ All notable changes to this portfolio are listed here, newest version first.
 - Mobile layout pass: compact hero and status cards, two-column profile cards, wrapped email address, side-by-side project buttons, wrapped journey chips, centered footer, one-line location status
 - Diwa't Kalasag `View project` button is disabled for now
 - Footer status labels (DATABASE, PROJECTS, NETWORK) were removed
-- Certifications card shows one placeholder instead of four
+- Certifications card shows the AWS Cloud Practitioner Essentials entry
 - Scrollbars are hidden; the page still scrolls
 
 ## v0.2.1 — Cleanup
