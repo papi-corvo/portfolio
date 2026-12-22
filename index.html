@@ -7,11 +7,10 @@
 <!-- Modern browsers (SVG, best quality) -->
 <link rel="icon" type="image/svg+xml" href="images/logo-dark.svg">
 <meta name="theme-color" content="#020306">
-<meta name="description" content="Portfolio of Joshner Vela, an IT student building games, websites, and applications.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=0.2.1">
+<meta name="description" content="Portfolio of Joshner Vela, an IT student building games and websites.">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=0.2.2">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -58,6 +57,7 @@
   </nav>
   <div class="icons">
     <span class="pill sys-chip"><b class="led"></b>STATUS: ONLINE</span>
+    <button class="pill fx-toggle" id="fxToggle" type="button" aria-pressed="true" aria-label="Pause effects when idle" data-tag="PAUSE: ON"><svg class="fx-ic fx-ic--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/></svg><svg class="fx-ic fx-ic--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span class="fx-text">IDLE PAUSE: <b>ON</b></span></button>
     <a class="icon-btn" href="mailto:joshnervela.tech@gmail.com" aria-label="Email" data-tag="OPEN"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
     <a class="icon-btn"href="https://github.com/papi-corvo" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tag="ACCESS"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel"><span></span><span></span></button>
@@ -75,16 +75,16 @@
       <li style="--i:3"><a href="#about">Profile<span class="mono">04</span></a></li>
       <li style="--i:4"><a href="#contact">Contact<span class="mono">05</span></a></li>
     </ol>
-    <p class="mono menu-foot">STATUS: ONLINE · v0.2.1</p>
+    <p class="mono menu-foot">STATUS: ONLINE · v0.2.2</p>
   </div>
 </div>
 
 <main>
   <!-- HERO -->
   <section id="hero" class="hero">
-    <p class="reveal"><span class="pill"><b class="led"></b>PORTFOLIO SYSTEM</span> <span class="pill pill-sq">v0.2.1</span></p>
+    <p class="reveal"><span class="pill"><b class="led"></b>PORTFOLIO SYSTEM</span> <span class="pill pill-sq">v0.2.2</span></p>
     <h1 class="hero-name"><span class="line"><span>Joshner Vela</span></span></h1>
-    <p class="hero-role reveal"><span class="pill pill-sq">IT STUDENT</span><br><em>DEVELOPER &amp; PROBLEM SOLVER</em></p>
+    <p class="hero-role reveal"><span class="pill pill-sq">IT STUDENT</span><br><em>GAME &amp; WEB DEVELOPER</em></p>
     <p class="hero-intro reveal">I make <span class="typed" id="typed" aria-live="off"></span><span class="caret" aria-hidden="true"></span></p>
     <div class="hero-cta reveal">
       <a class="btn btn-primary" href="#projects" data-tag="OPEN">View projects</a>
@@ -101,7 +101,47 @@
   <!-- SKILLS -->
   <section id="stack" class="section">
     <header class="sec-head reveal"><p class="label">SKILL DATABASE</p><h2>Technical stack</h2></header>
-    <div class="skill-grid" id="skillGrid"></div>
+    <div class="glass card stack-panel reveal">
+      <div class="stack-cols">
+        <div class="stack-col">
+          <p class="label">LANGUAGES <span class="stack-count">· 08</span></p>
+          <ul class="stack-rows">
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">01</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-html5"></use></svg><span class="stack-name">HTML</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">02</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-css"></use></svg><span class="stack-name">CSS</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">03</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-javascript"></use></svg><span class="stack-name">JavaScript</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">04</span><span class="stack-ic stack-ic--txt" aria-hidden="true">C#</span><span class="stack-name">C#</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">05</span><span class="stack-ic stack-ic--txt" aria-hidden="true">SQL</span><span class="stack-name">SQL</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">06</span><span class="stack-ic stack-ic--txt" aria-hidden="true">GD</span><span class="stack-name">GDScript</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">07</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-python"></use></svg><span class="stack-name">Python</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">08</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-openjdk"></use></svg><span class="stack-name">Java</span></li>
+          </ul>
+        </div>
+        <div class="stack-col">
+          <p class="label">WEB &amp; BACKEND <span class="stack-count">· 06</span></p>
+          <ul class="stack-rows">
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">09</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-dotnet"></use></svg><span class="stack-name">ASP.NET Core</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">10</span><span class="stack-ic stack-ic--txt" aria-hidden="true">EF</span><span class="stack-name">Entity Framework Core</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">11</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-nodedotjs"></use></svg><span class="stack-name">Node.js</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">12</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-express"></use></svg><span class="stack-name">Express</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">13</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-tailwindcss"></use></svg><span class="stack-name">Tailwind CSS</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">14</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-sqlite"></use></svg><span class="stack-name">SQLite</span></li>
+          </ul>
+        </div>
+        <div class="stack-col">
+          <p class="label">TOOLS &amp; PLATFORMS <span class="stack-count">· 08</span></p>
+          <ul class="stack-rows">
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">15</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-godotengine"></use></svg><span class="stack-name">Godot Engine</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">16</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-aseprite"></use></svg><span class="stack-name">Aseprite</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">17</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-git"></use></svg><span class="stack-name">Git</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">18</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-github"></use></svg><span class="stack-name">GitHub</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">19</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-docker"></use></svg><span class="stack-name">Docker</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">20</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-vercel"></use></svg><span class="stack-name">Vercel</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">21</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-supabase"></use></svg><span class="stack-name">Supabase</span></li>
+            <li class="stack-row" data-tag="ANALYZE"><span class="stack-n">22</span><svg class="stack-ic" aria-hidden="true"><use href="images/tech-icons.svg#i-sap"></use></svg><span class="stack-name">SAP</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- PROJECTS -->
@@ -112,7 +152,7 @@
         <p class="label">ENTRY / Video Game</p><h3>Diwa't Kalasag</h3>
         <p class="meta">Technology Stack</p><p class="mono">Godot Engine, C#, Aseprite</p>
         <p class="meta">Description</p><p>This game is set in the Philippines during the Spanish colonial period. Pixel art assets were made with Aseprite.</p>
-        <div class="row"><a class="btn btn-primary" href="#" data-tag="OPEN">View project</a><a class="btn" href="#" data-tag="ACCESS">View source</a></div>
+        <div class="row"><a class="btn btn-primary is-off" href="#" aria-disabled="true" tabindex="-1">View project</a><a class="btn" href="https://github.com/papi-corvo/diwa-t-kalasag" target="_blank" rel="noopener noreferrer" data-tag="ACCESS">View source</a></div>
       </article>
       <article class="glass card project reveal" data-tag="ACTIVE">
         <p class="label">ENTRY / Web App</p><h3>Sari-Sari Store</h3>
@@ -124,7 +164,7 @@
         <p class="label">ENTRY / Web App</p><h3>Coffee Spot</h3>
         <p class="meta">Technology Stack</p><p class="mono">Node.js, Express, SQLite, JavaScript, HTML, CSS</p>
         <p class="meta">Description</p><p>An online ordering and store management app for a coffee shop in Gulang-Gulang, Lucena City. Customers browse the menu, order, pay via QR Ph and track their order, while staff and admins manage the menu, orders and reports.</p>
-        <div class="row"><a class="btn btn-primary" href="#" data-tag="OPEN">View project</a><a class="btn" href="https://github.com/papi-corvo/coffee-spot-website" target="_blank" rel="noopener noreferrer" data-tag="ACCESS">View source</a></div>
+        <div class="row"><a class="btn btn-primary" href="images/projects/coffee-spot/menu.jpg" data-gallery="coffee" data-tag="OPEN">View project</a><a class="btn" href="https://github.com/papi-corvo/coffee-spot-website" target="_blank" rel="noopener noreferrer" data-tag="ACCESS">View source</a></div>
       </article>
     </div>
   </section>
@@ -141,10 +181,27 @@
     <header class="sec-head reveal"><p class="label">TECHNICAL PROFILE</p><h2>Profile dashboard</h2></header>
     <div class="about-grid">
       <article class="glass card reveal"><p class="label">EDUCATION</p><p>STI College Lucena<br> Bachelor of Science in Information Technology · [2028]</p></article>
-      <article class="glass card reveal"><p class="label">INTERESTS</p><p>Game Development / Web Development / Mobile Apps</p></article>
+      <article class="glass card reveal"><p class="label">INTERESTS</p><p>Game Development / Web Development</p></article>
       <article class="glass card reveal"><p class="label">TECHNICAL AREAS</p><p>Frontend Development / Backend Development / Database Management</p></article>
       <article class="glass card reveal"><p class="label">CAREER GOALS</p><p>Full-Stack Developer / Game Developer</p></article>
-      <article class="glass card reveal wide"><p class="label">CERTIFICATIONS</p><p>[Placeholder] · [Placeholder] · [Placeholder] · [Placeholder]</p></article>
+      <article class="glass card reveal wide contrib">
+        <div class="contrib-head">
+          <div>
+            <p class="label">GITHUB CONTRIBUTIONS</p>
+            <p class="contrib-total" id="contribTotal"><b>&mdash;</b><span>contributions in the last year</span></p>
+          </div>
+          <a class="contrib-link mono" href="https://github.com/papi-corvo" target="_blank" rel="noopener noreferrer" data-tag="ACCESS">@papi-corvo &#8599;</a>
+        </div>
+        <div class="contrib-scroll">
+          <div class="contrib-months" id="contribMonths" aria-hidden="true"></div>
+          <div class="contrib-grid" id="contribGrid" role="img" aria-label="GitHub contributions for the last year"></div>
+        </div>
+        <div class="contrib-foot mono">
+          <span id="contribStats">Loading contributions...</span>
+          <span class="contrib-legend">Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span>
+        </div>
+      </article>
+      <article class="glass card reveal wide"><p class="label">CERTIFICATIONS</p><p>AWS Cloud Practitioner Essentials</p></article>
     </div>
   </section>
 
@@ -154,7 +211,7 @@
     <div class="glass card terminal reveal" data-tag="ACCESS">
       <ul class="channels">
         <li>
-          <a class="channel" href="mailto:joshnervela.tech@gmail.com" data-tag="OPEN"><span class="ch-label">EMAIL</span><span class="ch-val">joshnervela.tech@gmail.com</span><span class="ch-go">&#8599;</span></a>
+          <a class="channel" href="mailto:joshnervela.tech@gmail.com" data-tag="OPEN"><span class="ch-label">EMAIL</span><span class="ch-val">joshnervela.tech@<wbr>gmail.com</span><span class="ch-go">&#8599;</span></a>
           <button class="copy" data-copy="joshnervela.tech@gmail.com" aria-label="Copy email address" data-tag="COPY">COPY</button>
         </li>
         <li>
@@ -169,25 +226,10 @@
 <footer class="sysbar mono">
   <span><img class="foot-logo" src="images/logo.svg" alt="" height="18"></span>
   <span><b class="led"></b>STATUS: ONLINE</span>
-  <span>DATABASE: CONNECTED</span>
-  <span>PROJECTS: LOADED</span>
-  <span>NETWORK: STABLE</span>
   <span>DEV TIME: <time id="clock">--:--:--</time></span>
   <span>LAST UPDATE: <time id="lastUpdate">[10/05/2026]</time></span>
-  <span>BUILD v0.2.1</span>
+  <span>BUILD v0.2.2</span>
 </footer>
-
-<!-- NOTICE -->
-<aside class="notice glass" id="notice" role="status" aria-live="polite">
-  <div class="notice-top"><span class="pill"><b class="led led-red"></b>NOTICE</span><span class="mono">STATUS: IN DEVELOPMENT</span></div>
-  <h3>Work in progress</h3>
-  <p>Welcome! This portfolio is still being built. Here is what you are looking at:</p>
-  <ul class="notice-list">
-    <li><b class="led"></b><span><em>ORIGINAL</em>Some of the content is real and written by me.</span></li>
-    <li><b class="led led-red"></b><span><em>PLACEHOLDER</em>The rest is temporary and will be replaced.</span></li>
-  </ul>
-  <div class="notice-foot"><span class="mono">BUILD v0.2.1</span><button class="notice-x" id="noticeClose" aria-label="Dismiss notice" data-tag="CLOSE">GOT IT</button></div>
-</aside>
 
 <!-- PROJECT GALLERY -->
 <aside class="gallery" id="gallery" role="dialog" aria-modal="true" aria-label="Sari-Sari Store screenshots" aria-hidden="true">
@@ -197,8 +239,9 @@
       <span class="gallery-count" id="galleryCount">01 / 05</span>
       <button class="gallery-close" id="galleryClose" aria-label="Close gallery" data-tag="CLOSE">&times;</button>
     </div>
-    <figure class="gallery-frame">
-      <img id="galleryImg" src="images/projects/sari-sari-store/dashboard.jpg" alt="" width="1262" height="800">
+    <figure class="gallery-frame" id="galleryFrame" role="button" tabindex="0" aria-label="Open screenshot in full screen">
+      <picture><source id="gallerySource" type="image/webp" srcset="images/projects/sari-sari-store/dashboard.webp"><img id="galleryImg" src="images/projects/sari-sari-store/dashboard.jpg" alt="" width="1262" height="800" decoding="async"></picture>
+      <span class="gallery-zoom-tag mono" aria-hidden="true">TAP TO ZOOM</span>
     </figure>
     <div class="gallery-info">
       <div>
@@ -215,6 +258,25 @@
   </div>
 </aside>
 
-<script src="script.js?v=0.2.1"></script>
+<!-- SCREENSHOT ZOOM VIEW -->
+<aside class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Screenshot zoom view" aria-hidden="true">
+  <div class="zoom-bar">
+    <span class="zoom-title mono" id="zoomTitle"></span>
+    <button class="gallery-close" id="zoomClose" aria-label="Close zoom view" data-tag="CLOSE">&times;</button>
+  </div>
+  <div class="zoom-stage" id="zoomStage">
+    <img id="zoomImg" src="" alt="" draggable="false">
+  </div>
+  <div class="zoom-foot">
+    <span class="zoom-hint mono">DRAG TO MOVE · PINCH OR SCROLL TO ZOOM</span>
+    <div class="zoom-tools">
+      <button class="zoom-btn" id="zoomOut" aria-label="Zoom out" data-tag="ZOOM OUT">&minus;</button>
+      <button class="zoom-btn" id="zoomFit" aria-label="Fit screenshot to screen" data-tag="FIT">FIT</button>
+      <button class="zoom-btn" id="zoomIn" aria-label="Zoom in" data-tag="ZOOM IN">+</button>
+    </div>
+  </div>
+</aside>
+
+<script src="script.js?v=0.2.2"></script>
 </body>
 </html>

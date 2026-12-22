@@ -2,6 +2,29 @@
 
 All notable changes to this portfolio are listed here, newest version first.
 
+## v0.2.2 — Technical stack, Coffee Spot gallery and speed
+
+### Added
+- Technical stack panel: 22 tools in three groups (Languages, Web & Backend, Tools & Platforms), each with a logo or a short text badge
+- Coffee Spot screenshot gallery: the `View project` button opens 8 screenshots with captions, thumbnails and arrow keys
+- Full-screen zoom view for gallery screenshots: drag to move, pinch or scroll to zoom, double-tap to toggle, `-`, `FIT` and `+` buttons, Esc to close
+- Self-hosted fonts (Space Grotesk, JetBrains Mono) with their OFL license files
+- WebP copies of all screenshots and the journey placeholder, with JPG fallback
+- GitHub contributions heatmap in the profile dashboard: total contributions, active days and longest streak, fed by `/api/contributions` with a local fallback at `data/contributions.json`
+
+### Changed
+- Hero role now reads GAME & WEB DEVELOPER; typing line and interests list only games and websites, and mobile apps were removed
+- Skill cards with level bars are replaced by the stack panel; the old skill list and its script were removed
+- Boot sequence is shorter (1.1 s) and is skipped on a repeat visit in the same tab
+- Particles, scanner and cursor stop when the tab is hidden or the pointer is idle; the grain animation pauses too
+- New top bar button to turn the idle pause on or off; the choice is saved in the browser
+- On phones, scroll reveal uses only opacity and position (no blur)
+- Mobile layout pass: compact hero and status cards, two-column profile cards, wrapped email address, side-by-side project buttons, wrapped journey chips, centered footer, one-line location status
+- Diwa't Kalasag `View project` button is disabled for now
+- Footer status labels (DATABASE, PROJECTS, NETWORK) were removed
+- Certifications card shows one placeholder instead of four
+- Scrollbars are hidden; the page still scrolls
+
 ## v0.2.1 — Cleanup
 
 ### Removed
